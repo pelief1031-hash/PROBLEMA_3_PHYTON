@@ -1,0 +1,44 @@
+# ==========================================
+# Sistema de reabastecimiento de inventario
+# ==========================================
+
+# Matriz de inventario
+# [Código, Nombre del artículo, Stock actual, Stock mínimo requerido]
+
+inventario = [
+    [101, "Laptop", 8, 10],
+    [102, "Mouse", 15, 20],
+    [103, "Teclado", 12, 12],
+    [104, "Monitor", 4, 8],
+    [105, "Impresora", 2, 5]
+]
+
+# Función para calcular la cantidad exacta a pedir
+def calcular_reabastecimiento(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# Encabezado
+print("=" * 50)
+print("LISTA DE REABASTECIMIENTO DE INVENTARIO")
+print("=" * 50)
+
+# Recorrer la matriz y determinar cantidades a solicitar
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_pedir = calcular_reabastecimiento(
+        stock_actual, stock_minimo
+    )
+
+    print(f"Código: {codigo}")
+    print(f"Artículo: {nombre}")
+    print(f"Stock actual: {stock_actual}")
+    print(f"Stock mínimo: {stock_minimo}")
+    print(f"Cantidad a solicitar: {cantidad_pedir}")
+    print("-" * 50)
